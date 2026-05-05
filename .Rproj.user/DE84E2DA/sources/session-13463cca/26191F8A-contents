@@ -1,0 +1,13 @@
+---
+title: "Global Fertility Rates and SDG Progress"
+author: "Graham Nystrom"
+description: ""
+date: "2026-04-07"
+categories: [Bookdown]
+---
+
+Popular media has been sounding the alarm on the decline of global fertility rates. But underneath the attention, another story goes unappreciated. The UN's Sustainable Development Goals (SDGs) are a series of guidlines that lay out a plan to tackle global issues that stand in the way of equitable and sustainable global development. Declining global fertility rates might be a sign of progress made on some key Sustainable Development Goals.
+
+[![The global decline in fertility rate](thumbnail.png){fig-align="center"}](https://ourworldindata.org/global-decline-fertility-rate)
+
+**Full story found [here](https://nystromgraham.github.io/ds3.3/) ([Github](https://github.com/nystromgraham/ds3.3/tree/main))**

@@ -1,0 +1,260 @@
+library(dplyr)
+library(ggplot2)
+library(readr)
+library(shiny)
+library(DT)
+
+
+terrapin <- read.csv("C:/Users/nystr/repos/DS5/app_data.csv")
+
+
+### Plotting total terrapin observations by region
+
+regiondf <- terrapin %>% 
+  group_by(Region) %>% 
+  summarize(Total_Head = sum(Total_Head)) %>% 
+  arrange(desc(Total_Head))%>% 
+  mutate(Region = factor(Region, levels = Region))
+
+ggplot(regiondf,
+       aes(
+         x=Region,
+         y=Total_Head
+       ))+
+  geom_col(fill="green")+
+  theme_classic()+
+  scale_y_continuous(limits = c(0, 300))+
+  labs(
+    y = "Total Turtles")
+
+
+### Most producing creeks df
+
+creeksdf <- terrapin %>% 
+  group_by(Region, SiteName) %>%
+  summarize(Total_Head = sum(Total_Head)) %>% 
+  arrange(desc(Total_Head))%>% 
+  mutate(SiteName = factor(SiteName, levels = SiteName))
+
+
+### heads by creek (shem)
+
+shem <- creeksdf %>% 
+  filter(Region == "Shem")
+
+ggplot(shem,
+       aes(
+         x=SiteName,
+         y=Total_Head,
+         fill=SiteName
+       ))+
+  geom_col()+
+  theme_classic()+
+  scale_y_continuous(limits = c(0, 150))+
+  labs(
+    y = "Total Turtles",
+    x = "Region: Shem")+
+  guides(fill = FALSE)
+
+### Co-variate exploration =====================================================
+###=============================================================================
+### Much of this code was taken from scripts from Biology's experimental design 
+### and data analysis class.
+
+
+# total occupied creeks
+
+ggplot(terrapin,
+       aes(x=Creek_Occupied,
+           fill= Creek_Occupied))+
+  geom_bar()+
+  scale_fill_manual(values = c("gray", "orange"))+
+  theme_classic()+
+  labs(
+    x= "Occupied",
+    y= "Creeks Visited"
+  )+
+  guides(fill=FALSE)
+
+# wind
+
+ggplot(terrapin,
+       aes(x=Wind,
+           fill=Creek_Occupied))+
+  geom_bar(position = 'dodge')+
+  scale_fill_manual(values = c("gray", "orange"))+
+  labs(
+    x= "Wind (Beaufort scale)",
+    y= "Creeks Visited",
+    fill= "Occupied"
+  )+
+  theme_classic()
+
+# clouds
+
+ggplot(terrapin,
+       aes(x=Cloud_Cover,
+           fill=Creek_Occupied))+
+  geom_bar(position = 'dodge')+
+  scale_fill_manual(values = c("gray", "orange"))+
+  labs(
+    x= "Percent Cloud Cover",
+    y= "Creeks Visited",
+    fill= "Occupied"
+  )+
+  theme_classic()
+
+# observer
+
+ggplot(terrapin,
+       aes(x=Observers,
+           fill=Creek_Occupied))+
+  geom_bar(position = 'dodge')+
+  scale_fill_manual(values = c("gray", "orange"))+
+  labs(
+    x= "Observer Pair",
+    y= "Creeks Visited",
+    fill= "Occupied"
+  )+
+  theme_classic()
+
+
+
+###################################################################
+###################################################################
+# Define UI for application that draws a histogram
+
+ui <- fluidPage(
+  titlePanel('SC Terrapin Survey Data'),
+  p('Preliminary data exploration tool for coastal wide Diamondback Terrapin 
+    headcount surveys.'),
+  helpText('Select between the tabs to get real-time data updates as surveys are
+           completed.'),
+  tabsetPanel(
+    tabPanel(h5('Headcount Totals'),
+             br(),
+             fluidRow(
+               br(),
+               br(),
+               column(12, plotOutput("total")))),
+    tabPanel(h5("Regional Counts"),
+             br(),
+             fluidRow(
+               column(12, selectInput('region',
+                                      label = 'Select region to see creeks',
+                                      choices = c("Shem", "Hunting Island",
+                                                  "McClellanville", "Bull's Bay",
+                                                  "Cherry Point", "Kiawah Island", 
+                                                  "St. Helena Island", "ACE Basin", 
+                                                  "HIlton Head", "Tom Yawkey")))),
+             br(),
+             br(),
+             fluidRow(
+               column(12, plotOutput('sites')))),
+    tabPanel(h5("Co-variate Effect"),
+             br(),
+             fluidRow(
+               column(12, radioButtons("variable",
+                                       label = 'Select variable ...',
+                                       choices = c("Observers", "Cloud_Cover",
+                                                   "Wind"))),
+               br(),
+               br(),
+               fluidRow(
+                 column(12, plotOutput('covar'))
+               )
+             )
+    ),
+    
+    
+    tabPanel(h5('Raw Data Viewer'),
+             fluidRow(column(12, DTOutput('dt1'))))
+  )
+)
+
+
+###################################################################
+###################################################################
+
+server <- function(input, output) {
+  
+  output$total <- renderPlot({
+    regiondf <- terrapin %>% 
+      group_by(Region) %>% 
+      summarize(Total_Head = sum(Total_Head)) %>% 
+      arrange(desc(Total_Head))%>% 
+      mutate(Region = factor(Region, levels = Region))
+    
+    ggplot(regiondf,
+           aes(
+             x=Region,
+             y=Total_Head
+           ))+
+      geom_col(fill="seagreen")+
+      theme_classic()+
+      theme(
+        text = element_text(size = 14, face = "bold"),
+        axis.title = element_text(size = 16),
+        axis.text = element_text(size = 13),
+        plot.title = element_text(size = 18, hjust = 0.5)
+      )+
+      scale_y_continuous(
+        limits = c(0, 300))+
+      labs(
+        y = "Total Turtles")
+    
+  })
+  
+  
+  output$sites <- renderPlot({
+    creeksdf <- terrapin %>% 
+      group_by(Region, SiteName) %>%
+      summarize(Total_Head = sum(Total_Head)) %>% 
+      arrange(desc(Total_Head))%>% 
+      mutate(SiteName = factor(SiteName, levels = SiteName))
+    
+    sitelevel <- creeksdf %>%
+      filter(Region == input$region)
+    
+    ggplot(sitelevel,
+           aes(
+             x=SiteName,
+             y=Total_Head,
+             fill=SiteName
+           ))+
+      geom_col()+
+      theme_classic()+
+      theme(
+        text = element_text(size = 14, face = "bold"),
+        axis.title = element_text(size = 16),
+        axis.text = element_text(size = 13),
+        plot.title = element_text(size = 18, hjust = 0.5)
+      )+
+      scale_y_continuous(
+        limits = c(0, 150))+
+      labs(
+        y = "Total Turtles",
+        x = paste("Region:", input$region))+
+      guides(fill = FALSE)
+    
+  })
+  
+  output$covar <- renderPlot({
+    ggplot(terrapin,
+           aes(x= .data[[input$variable]], ## forces this to pull columns
+               fill=Creek_Occupied))+
+      geom_bar(position = 'dodge')+
+      scale_fill_manual(values = c("gray", "orange"))+
+      labs(
+        x= input$variable,
+        y= "Creeks Visited",
+        fill= "Occupied"
+      )+
+      theme_classic()
+  })
+  
+  output$dt1 <- renderDT({ terrapin })
+}
+
+# Run the application
+shinyApp(ui = ui, server = server)

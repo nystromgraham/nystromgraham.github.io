@@ -1,0 +1,22 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  description: "A blog built with Quarto"
+  site-url: https://your-website-url.example.com # you must change this appropriately for RSS feeds to work properly
+  title: "My Journey in Data Storytelling"
+  navbar:
+    right:
+      - about.qmd
+
+
+format:
+  html:
+    theme:
+      - minty
+      - brand
+    css: styles.css
+
+editor: visual
+

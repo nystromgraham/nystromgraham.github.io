@@ -1,0 +1,13 @@
+---
+title: "From Field to Figure"
+author: "Graham Nystrom"
+description: ""
+date: "2026-5-5"
+categories: [Shiny]
+---
+
+After spending a couple summers on the coast surveying salt marshes for Diamondback Terrapins and developing monitoring methodology for my research, I came to a pretty quick realization after getting back from the field. Data entry SUCKS - it's slow, tedious, and incredibly prone to errors when done manually. I wanted to figure out a way to overcome this hurdle for future ecologists working on my Diamondback Terrapin project and provide an adaptable framework for anyone to automate their data collection and entry process. This project creates a "full stack" series of apps that allows users to enter data and immediately have it converted into a usable online format for data exploration.
+
+![](thumbnail.JPG)
+
+**demo found [here](https://drive.google.com/file/d/1avDps7nRUzkXPNEaUD5zO1p5mMsdg3H8/view?usp=sharing) ([Github](https://github.com/nystromgraham/DS5))**

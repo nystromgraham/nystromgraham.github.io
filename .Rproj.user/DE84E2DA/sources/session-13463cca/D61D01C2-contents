@@ -1,0 +1,111 @@
+---
+title: "dashboard demo"
+author: "Eric Ezell"
+date: "`r Sys.Date()`"
+output: 
+  flexdashboard::flex_dashboard:
+    orientation: columns
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(flexdashboard)
+library(knitr)
+library(dplyr)
+```
+
+# Key results
+
+## Left column
+
+### Left top row 
+
+```{r}
+plot(cars)
+```
+
+### Left bottom row
+
+```{r}
+head(iris) %>% kable
+```
+
+## Right column
+
+### Top right row
+
+```{r}
+valueBox(22)
+```
+
+### Bottom right row
+
+Some **nice words** to read.
+
+
+# Fancier results
+
+See handout for the code we used on this tab. 
+
+# Details 
+
+See handout for the code we used on this tab. 
+
+# Map
+
+```{r}
+# Simpl interactive map
+library(leaflet)
+
+leaflet() %>% 
+  addTiles()
+```
+
+
+
+```{r, eval=FALSE}
+# Demonstrating other leaflet features
+
+leaflet() %>% 
+  addProviderTiles(providers$Esri.WorldImagery)
+
+leaflet() %>% 
+  addProviderTiles(providers$Esri.WorldTopoMap)
+
+
+sewanee <- data.frame(longitude = -85.9211,
+                      latitude = 35.2031)
+sewanee
+
+
+leaflet() %>% 
+  addTiles() %>% 
+  addMarkers(data=sewanee)
+
+leaflet() %>% 
+  addTiles() %>% 
+  addCircleMarkers(data=sewanee,
+                   color='firebrick',
+                   radius=30,
+                   popup='Heyyyyy!')
+
+
+# GoogleSheet data pipeline
+url <- 'https://docs.google.com/spreadsheets/d/1GcX2ti146oi-4TgOMJw12K4Z3qq7W56QBf-m2ZybC-M/edit?usp=sharing'
+library(gsheet)
+locs <- gsheet2tbl(url)
+locs
+
+#install.packages("gsheet")
+
+# Create a map with your googlesheet dataset
+leaflet() %>% 
+  addTiles() %>% 
+  addCircleMarkers(data=locs,
+                   color=locs$marker_color,
+                   radius=locs$marker_size,
+                   popup=paste0(locs$location,
+                                "<br/>",
+                                locs$description))
+  
+```

@@ -1,0 +1,87 @@
+library(tidyverse)
+library(ggplot2)
+rm(list=ls())
+data<-read.csv(file.choose())
+
+glimpse(data)
+
+#Makes a table showing the number of yes's and no's (mate) in each age class
+
+age.table<- table(data$mate, data$age)
+
+age.table
+addmargins(age.table, margin=c(1,2), FUN = sum, quiet = TRUE)
+
+#Now, make a table showing the proportion of trials that resulted in no mating
+#We want to compare old and young beetles here, so we use the column totals to
+#calculate the proportions for each age class by specifying a "2" in the prop.table function
+#this will result in the proportions being calculated using the column totals
+#Using a "1" would cause the proportions to be calculated using the row totals 
+
+age.table.prop<- prop.table(age.table,2)
+age.table.prop
+
+#We can have R round out our values
+
+round(age.table.prop, 2)
+
+#code for a "clustered bar graph" using ggplot
+
+plot.1<- 
+  ggplot(data, 
+      aes(x=age, 
+          fill=mate)) +
+  geom_bar(position = "dodge")+
+  scale_fill_manual(values = c("orange", "black"))+
+  ylab("Count")+
+  xlab("Age")+
+  theme_classic(base_size = 20)
+
+plot.1
+
+#stacked bar plot of proportions. We first use piping to subset the data and then
+#we use ggplot to make the figures. In this ecample our bars will be stacked on
+#top of on another
+
+plot.2<- data%>%
+  filter(age =="young"| age =="old")%>%
+  ggplot(aes(age, fill=mate))+
+  geom_bar(position = "fill")+
+  scale_fill_manual(values = c("orange", "black"))+
+  theme_classic(base_size = 20)+
+  ylab("Proportion")
+
+plot.2
+
+#We will make a simple bar graph showing the number of proportion of "yes" values
+#for young and old beetles. The first step is making a data frame with the success 
+#for Young and Old beetles
+
+success.data<- data.frame(name=c("Young", "Old"), value=c(47/66,32/51))
+
+#Now we can use this data frame to make a bar graph in ggplot (using geom_bar).
+#Most of this code will be familiar:
+
+plot.3<- ggplot(success.data, aes(x=name, y=value, fill=name))+
+  geom_bar(stat="identity", width = 0.8, alpha=0.8)+
+  scale_x_discrete(limits=c("Young", "Old"))+
+  scale_fill_manual(values=c("orange", "black"))+
+  ylab("Breeding success (proportion)")+
+  ylim(0,1)+
+  xlab("Age")+
+  theme_classic(base_size = 20)+
+  theme(legend.position = "none")
+plot.3
+
+#In prop tests, x is the number of successes, n is the number of trials.
+#Use a prop tests to compare the proportion of successes (mating) between the
+#old and young beetles. the first argument is the number of successes in old and 
+#young beetles, (32, 47 respectively) the second argument is the total number of
+#trials for old and young beetles (51 and 66 respectively). See the data tables
+#and the sum margins to glimpse where the following numbers are pulled from
+
+prop.test(x=c(32,47),n=c(51,66))
+
+
+
+

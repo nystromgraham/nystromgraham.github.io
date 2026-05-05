@@ -1,0 +1,13 @@
+---
+title: "The Cost of Clean Energy Transition"
+author: "Graham Nystrom"
+description: ""
+date: "2026-02-17"
+categories: [R Markdown]
+---
+
+Transitioning to clean alternatives for energy production is essential for the longevity of humans and the planet we occupy. But societal level change doesn't seem to happen until people's lives and economies are impacted. This project tracks changes in the cost of energy production to see when and how our world is responding to the economic push toward clean energy alternatives. It turns out, money is not the only factor influencing renewable energy adoption.
+
+[![Cost of energy production for 4 major renewable energy sources](thumbnail.png){fig-align="center"}](https://nystromgraham.github.io/energy/)
+
+**Full story found [here](#0) ([Github](https://github.com/nystromgraham/energy))**

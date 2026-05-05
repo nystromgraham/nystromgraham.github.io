@@ -1,0 +1,8 @@
+[1,"==> quarto preview about.qmd --to html --no-watch-inputs --no-browse\n\n"]
+[1,"pandoc \n  to: html\n  output-file: about.html\n  standalone: true\n  title-prefix: My Journey in Data Storytelling\n  section-divs: true\n  html-math-method: mathjax\n  wrap: none\n  default-image-extension: png\n  css:\n    - styles.css\n  variables: {}\n  \nmetadata\n  document-css: false\n  link-citations: true\n  date-format: long\n  lang: en\n  editor: visual\n  theme:\n    - minty\n    - brand\n  title: About Me\n  image: profile.jpg\n  about:\n    template: jolla\n    links:\n      - icon: instagram\n        text: Instagram\n        href: https://www.instagram.com/instagraham004/\n      - icon: linkedin\n        text: LinkedIn\n        href: https://www.linkedin.com/in/graham-nystrom-6b41ba2ab/\n      - icon: github\n        text: Github\n        href: https://github.com/nystromgraham\n  \n"]
+[1,"Output created: docs\\about.html\n\n"]
+[1,"Preparing to preview\n"]
+[1,"\n"]
+[1,"Watching files for changes\nBrowse at http://localhost:4580/about.html\nListening on http://127.0.0.1:4580/\n"]
+[1,"GET: /about.html\n"]
+[1,"GET: /\n"]

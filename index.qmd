@@ -1,0 +1,15 @@
+---
+title: "Projects"
+listing:
+  contents: posts
+  feed: true
+  sort: "date asc"
+  type: default
+  categories: true
+  sort-ui: false
+  filter-ui: false
+page-layout: full
+title-block-banner: true
+---
+
+Two things seem to rule our modern world – data, and our ability to tell stories from it. Data and how it is presented to us dictates almost every aspect of our daily lives whether we realize it or not. From our media we consume to the tools we use to navigate the world, data influences us all. I wanted to gain experience in working with data. Specifically, I wanted to gain functional experience using RStudio to turn raw data into something that tells a story. After a semester of work, these are the results:

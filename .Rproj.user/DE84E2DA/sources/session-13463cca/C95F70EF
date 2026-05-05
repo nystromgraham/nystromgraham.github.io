@@ -1,0 +1,27 @@
+{
+    "id": "C95F70EF",
+    "path": "C:/Users/nystr/repos/DS2/docs/index.Rmd",
+    "project_path": null,
+    "type": "r_markdown",
+    "hash": "3447381044",
+    "contents": "",
+    "dirty": false,
+    "created": 1777831604310.0,
+    "source_on_save": false,
+    "relative_order": 12,
+    "properties": {
+        "chunk_output_type": "console",
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "5,32",
+        "scrollLine": "0"
+    },
+    "folds": "80|58|133|0|\n135|58|148|0|\n",
+    "lastKnownWriteTime": 1777835495,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1777835495832,
+    "read_only": false,
+    "read_only_alternatives": []
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "objectID": "posts/2026-05-04-data-story-5/index.html",
+    "href": "posts/2026-05-04-data-story-5/index.html",
+    "title": "From Field to Figure",
+    "section": "",
+    "text": "After spending a couple summers on the coast surveying salt marshes for Diamondback Terrapins and developing monitoring methodology for my research, I came to a pretty quick realization after getting back from the field. Data entry SUCKS - it’s slow, tedious, and incredibly prone to errors when done manually. I wanted to figure out a way to overcome this hurdle for future ecologists working on my Diamondback Terrapin project and provide an adaptable framework for anyone to automate their data collection and entry process. This project creates a “full stack” series of apps that allows users to enter data and immediately have it converted into a usable online format for data exploration.\n\ndemo found here (Github)"
+  },
+  {
+    "objectID": "posts/2026-05-03-data-story-3/index.html",
+    "href": "posts/2026-05-03-data-story-3/index.html",
+    "title": "Global Fertility Rates and SDG Progress",
+    "section": "",
+    "text": "Popular media has been sounding the alarm on the decline of global fertility rates. But underneath the attention, another story goes unappreciated. The UN’s Sustainable Development Goals (SDGs) are a series of guidlines that lay out a plan to tackle global issues that stand in the way of equitable and sustainable global development. Declining global fertility rates might be a sign of progress made on some key Sustainable Development Goals.\n\n\n\n\n\n\n\nThe global decline in fertility rate\n\n\nFull story found here (Github)"
+  },
+  {
+    "objectID": "posts/2026-05-03-data-story-1/index.html",
+    "href": "posts/2026-05-03-data-story-1/index.html",
+    "title": "The Cost of Clean Energy Transition",
+    "section": "",
+    "text": "Transitioning to clean alternatives for energy production is essential for the longevity of humans and the planet we occupy. But societal level change doesn’t seem to happen until people’s lives and economies are impacted. This project tracks changes in the cost of energy production to see when and how our world is responding to the economic push toward clean energy alternatives. It turns out, money is not the only factor influencing renewable energy adoption.\n\n\n\n\n\n\n\nCost of energy production for 4 major renewable energy sources\n\n\nFull story found here (Github)"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About Me",
+    "section": "",
+    "text": "Born a native Kentuckian in rural Appalachia, I’ve been an ecologist by training much of my life. I spent my childhood looking for birds, catching fish, exploring creeks, and chasing (or getting chased by) cows. Now, I still like to do the same things, but this time with purpose. As a field ecologist, I have worked on projects that have taken me from the salt marshes in South Carolina all the way to the high alpine forests of the Rocky Mountains. Conservation science is the name of my game. I work to make discoveries with real-world implications for humans and the ecology we rely on by using modern data tools paired with field collected data."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Two things seem to rule our modern world – data, and our ability to tell stories from it. Data and how it is presented to us dictates almost every aspect of our daily lives whether we realize it or not. From our media we consume to the tools we use to navigate the world, data influences us all. I wanted to gain experience in working with data. Specifically, I wanted to gain functional experience using RStudio to turn raw data into something that tells a story. After a semester of work, these are the results:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Cost of Clean Energy Transition\n\n\n\nR Markdown\n\n\n\n\n\n\n\n\n\nFeb 17, 2026\n\n\nGraham Nystrom\n\n\n\n\n\n\n\n\n\n\n\n\nKentucky Coal and the Transition Away from Mining\n\n\n\nFlexDashboard\n\n\n\n\n\n\n\n\n\nMar 3, 2026\n\n\nGraham Nystrom\n\n\n\n\n\n\n\n\n\n\n\n\nGlobal Fertility Rates and SDG Progress\n\n\n\nBookdown\n\n\n\n\n\n\n\n\n\nApr 7, 2026\n\n\nGraham Nystrom\n\n\n\n\n\n\n\n\n\n\n\n\nUtilities Monitoring Tool\n\n\n\nShinyDashboard\n\n\n\n\n\n\n\n\n\nApr 14, 2026\n\n\nGraham Nystrom\n\n\n\n\n\n\n\n\n\n\n\n\nFrom Field to Figure\n\n\n\nShiny\n\n\n\n\n\n\n\n\n\nMay 5, 2026\n\n\nGraham Nystrom\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/2026-05-03-data-story-2/index.html",
+    "href": "posts/2026-05-03-data-story-2/index.html",
+    "title": "Kentucky Coal and the Transition Away from Mining",
+    "section": "",
+    "text": "Coal mining has been a steadfast but incredibly oppressive economic crutch for rural Eastern Kentuckians. Today, coal mining has largely halted in the region and left Kentucky Appalachians and their communities high-and-dry. This analysis considers the history of coal mining in Eastern Kentucky to try contextualize our modern political tensions. It also analyzes coal mining and coal employment data, proposing a way forward towards a sustainable future for Eastern Kentucky that balances economic opportunity and sustainability goals.\n\n\n\n\n\nFull story found here (Github)"
+  },
+  {
+    "objectID": "posts/2026-05-03-data-story-4/index.html",
+    "href": "posts/2026-05-03-data-story-4/index.html",
+    "title": "Utilities Monitoring Tool",
+    "section": "",
+    "text": "Effective monitoring of personal utilities use can save homeowners and institutions massively by providing insights into where extra effort should be placed to conserve usage. This app provides a draft framework for a simple and intuitive utilities use monitoring dashboard. It focuses on water use for Sewanee: The University of the South and provides the user information on which campus dormitories need the most effort towards improving water use efficiency.\n\n\n\n\n\nApp demo here (Github)"
+  }
+]

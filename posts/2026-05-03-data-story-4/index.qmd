@@ -1,0 +1,13 @@
+---
+title: "Utilities Monitoring Tool"
+author: "Graham Nystrom"
+description: ""
+date: "2026-04-14"
+categories: [ShinyDashboard]
+---
+
+Effective monitoring of personal utilities use can save homeowners and institutions massively by providing insights into where extra effort should be placed to conserve usage. This app provides a draft framework for a simple and intuitive utilities use monitoring dashboard. It focuses on water use for Sewanee: The University of the South and provides the user information on which campus dormitories need the most effort towards improving water use efficiency.
+
+[![](thumbnail.jpg){fig-align="center"}](https://new.sewanee.edu/admission-aid/virtual-visit-options/sewanee-backgrounds/)
+
+**App demo [here](#0) ([Github](https://github.com/nystromgraham/DS4))**

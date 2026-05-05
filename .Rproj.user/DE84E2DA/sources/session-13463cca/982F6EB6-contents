@@ -1,0 +1,18 @@
+---
+title: "About Me"
+image: profile.jpg
+about:
+  template: jolla
+  links:
+    - icon: instagram
+      text: Instagram
+      href: https://www.instagram.com/instagraham004/
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/graham-nystrom-6b41ba2ab/
+    - icon: github
+      text: Github
+      href: https://github.com/nystromgraham
+---
+
+Born a native Kentuckian in rural Appalachia, I've been an ecologist by training much of my life. I spent my childhood looking for birds, catching fish, exploring creeks, and chasing (or getting chased by) cows. Now, I still like to do the same things, but this time with purpose. As a field ecologist, I have worked on projects that have taken me from the salt marshes in South Carolina all the way to the high alpine forests of the Rocky Mountains. Conservation science is the name of my game. I work to make discoveries with real-world implications for humans and the ecology we rely on by using modern data tools paired with field collected data.
